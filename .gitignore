@@ -1,0 +1,126 @@
+# OS specific
+Thumbs.db
+.DS_Store
+
+# Gradle
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Maven
+.mvn/
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+
+# Micronaut
+.micronaut/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.project
+.settings/
+.classpath
+.factorypath
+.loadpath
+out/
+.junie
+.vscode
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# Compiled files
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# Logs
+*.log
+*.gz
+
+# Temporary files
+*.tmp
+*.out
+*.swp
+*.swo
+*.bak
+*.orig
+
+# Database files
+*.db
+*.h2.db
+*.mv.db
+*.sqlite
+
+# Certificates and keys
+*.p12
+*.key
+*.pem
+*.crt
+*.cer
+*.jks
+secrets/
+
+# Environment
+*.env
+
+# Process files
+*.pid
+*.seed
+
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraform.tfstate.lock.info
+.terraformrc
+terraform.rc
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+replay_pid*
+
+# Kotlin Gradle plugin data, see https://kotlinlang.org/docs/whatsnew20.html#new-directory-for-kotlin-data-in-gradle-projects
+.kotlin/
+
+# Other
+dynamodb-local-metadata.json
+__pycache__
+venv
+**/venv
+*.http
+
+node_modules/

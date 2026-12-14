@@ -1,0 +1,97 @@
+SmileInspector cloud services: record of the cryptography review
+
+Company:        AMV Consulting LLC (SmileInspector)
+Review date:    December 14, 2026
+Confirmed by:   Sergey Nikolskiy, CTO
+
+
+STATEMENT
+
+This file is the short written record required by this condition of the
+open-source release:
+
+(3) AMV confirms that the Software uses only standard cryptography, with no
+proprietary or unpublished algorithms or protocols, and keeps a short written
+record of that review;
+
+"AMV" is AMV Consulting LLC. "The Software" is the SmileInspector source
+code that AMV publishes, including this repository.
+
+
+RESULT
+
+AMV confirms that the Software uses only standard cryptography. It contains
+no proprietary or unpublished cryptographic algorithms or protocols.
+
+
+CRYPTOGRAPHY IN USE
+
+1. Encryption in transit: TLS (HTTPS) through the standard TLS stacks of the
+   platforms: the JVM (JSSE), Node.js, Python and the browser. The local
+   cache service checks server certificates with the standard PKIX
+   validation of the JVM against the root certificates of the operating
+   system. The C++ service in si-dental-geometry-ml uses MR::WebRequest of
+   MeshLib, which is built on libcurl (cpr). The local test and demo servers
+   in si-embedded use the ssl module of Python.
+2. Hashes: SHA-256 for file checksums (case management, configuration and
+   local cache services), idempotency keys (workflow jobs service) and PKCE
+   (S256); SHA-384 for subresource integrity in a web page of the CloudFront
+   authorization.
+3. Message authentication and request signing: HMAC-SHA256 for the upload
+   tokens of the configuration service and the sign-in nonce of the
+   CloudFront authorization (Lambda@Edge). The AWS SDKs sign requests to AWS
+   services and presigned S3 URLs with AWS Signature Version 4
+   (HMAC-SHA256).
+4. Sign-in:
+   - OAuth 2.0 and OpenID Connect with PKCE (S256). AWS Cognito or Keycloak
+     is the identity provider and checks users' passwords; this code does
+     not store or check passwords.
+   - JSON Web Tokens signed by AWS Cognito (RS256) are checked with
+     aws-jwt-verify. Tokens of the embedded viewer signed with a shared
+     secret (HMAC, the HS256 family) are checked with jsonwebtoken. The local
+     cache service and the web clients only decode tokens to read claims
+     such as the expiry and user ID.
+   - Two-factor sign-in uses TOTP (RFC 6238). AWS Cognito and the user's
+     authenticator app compute the codes; the sign-in pages only pass them.
+5. Random values: SecureRandom (Java and Kotlin), crypto.randomBytes and
+   crypto.randomInt (Node.js), and crypto.getRandomValues (browser), for API
+   keys, temporary passwords, case codes, nonces and PKCE values.
+
+Shared secrets of services (webhook credentials, service tokens, upload
+token signatures) are compared in constant time with MessageDigest.isEqual.
+This is a comparison, not cryptography of its own.
+
+Encryption at rest (the storage encryption of Amazon S3, RDS and DynamoDB,
+and AWS KMS) is set up by infrastructure code, which is not part of the
+Software.
+
+The upload tokens and the domain keys of the embedded viewer use formats of
+SmileInspector's own. These are data formats, not cryptographic protocols:
+the cryptography in them is standard HMAC-SHA256, JSON Web Tokens and random
+values.
+
+si-dental-geometry-ml opens ZIP archives with libzip. Its code can pass an
+archive password to libzip, but no caller does, so it reads only archives
+without a password.
+
+Not cryptography: Base64 and Base64url encoding (RFC 4648), LZMA
+compression, random UUIDs used as record and trace identifiers, and
+std::mt19937 used to perturb geometry data.
+
+
+METHOD
+
+- Every repository of the Software was searched for cryptographic libraries, API
+  calls and algorithm names, including XOR-based obfuscation, and each
+  cryptographic use found was checked.
+- Third-party libraries (the crypto APIs of Java, Node.js, Python and the
+  browser, aws-jwt-verify, jsonwebtoken, the AWS SDKs, MeshLib, libcurl,
+  libzip) and cloud services were not read line by line. They are used as published.
+- No custom encryption algorithm, no XOR obfuscation used as encryption, and
+  no unpublished protocol was found.
+
+
+NEXT REVIEW
+
+Repeat this review and update this file whenever cryptographic code or a
+cryptographic library is added or changed, and at least once a year.

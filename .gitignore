@@ -124,3 +124,4 @@ venv
 *.http
 
 node_modules/
+src/token_check/secret-key.txt
